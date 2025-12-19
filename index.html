@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethiopian History Timeline - 3000 Years in One Year</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8C181F">
+    <meta name="background-color" content="#F9F6F2">
+    <meta name="description" content="3000 years of Ethiopian history compressed into one calendar year - an interactive timeline of kingdoms, rulers, and major events">
+    <meta name="keywords" content="Ethiopia, history, timeline, ancient, Aksum, Zagwe, Solomonic, Haile Selassie, Menelik, education">
+    <meta name="author" content="MiniMax Agent">
+    
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Ethiopia History">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%238C181F'/%3E%3Ctext x='96' y='110' text-anchor='middle' fill='white' font-family='Arial' font-size='24' font-weight='bold'%3EETH%3C/text%3E%3Ctext x='96' y='140' text-anchor='middle' fill='%23D4AF37' font-family='Arial' font-size='16'%3EHistory%3C/text%3E%3C/svg%3E">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238C181F'/%3E%3Ctext x='16' y='20' text-anchor='middle' fill='white' font-family='Arial' font-size='12' font-weight='bold'%3EE%3C/text%3E%3C/svg%3E">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="page-title">
+                    <span class="title-main">Ethiopian History Timeline</span>
+                    <span class="title-sub">3000 Years Compressed Into One Year</span>
+                </h1>
+                <div class="year-scale">
+                    <span>1000 BCE</span>
+                    <span class="scale-line">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+                    <span>1974 CE</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="container">
+            <div class="nav-content">
+                <div class="search-section">
+                    <div class="search-container">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Search rulers, kingdoms, events..." class="search-input">
+                    </div>
+                    <div class="filter-pills">
+                        <button class="filter-pill active" data-filter="all">All Periods</button>
+                        <button class="filter-pill" data-filter="ancient">Ancient (1st-10th century)</button>
+                        <button class="filter-pill" data-filter="zagwe">Zagwe Dynasty</button>
+                        <button class="filter-pill" data-filter="solomonic">Solomonic Era</button>
+                        <button class="filter-pill" data-filter="modern">Modern Era</button>
+                    </div>
+                </div>
+                <div class="view-toggle">
+                    <button class="toggle-btn active" data-view="timeline">
+                        <i data-lucide="timeline"></i>
+                        Timeline
+                    </button>
+                    <button class="toggle-btn" data-view="cards">
+                        <i data-lucide="grid-3x3"></i>
+                        Cards
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Timeline View -->
+            <section id="timelineView" class="timeline-view active">
+                <div class="timeline-container">
+                    <div class="timeline" id="mainTimeline">
+                        <!-- Timeline will be generated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cards View -->
+            <section id="cardsView" class="cards-view">
+                <div class="cards-grid" id="cardsGrid">
+                    <!-- Cards will be generated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Detailed Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button class="modal-close" id="modalClose">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-indicator">
+        <div class="loading-spinner"></div>
+        <p>Loading Ethiopian History...</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About This Timeline</h3>
+                    <p>This interactive timeline compresses 3000 years of Ethiopian history into one calendar year, making it easier to understand the chronology and relationships between different periods, rulers, and events.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Data Sources</h3>
+                    <p>Based on comprehensive historical research including Wikipedia, academic sources, and Ethiopian historical records.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Time Scale</h3>
+                    <p>1 day = ~8.2 years of history<br>
+                    1 month = ~247 years of history<br>
+                    1 year = ~2970 years of Ethiopian history</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MiniMax Agent. Educational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Service Worker Registration for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                        
+                        // Check for updates
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    // New content available, show update prompt
+                                    if (confirm('New version available! Reload to update?')) {
+                                        window.location.reload();
+                                    }
+                                }
+                            });
+                        });
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+        
+        // PWA Install Prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show custom install button or banner
+            const installBanner = document.createElement('div');
+            installBanner.innerHTML = `
+                <div style="position: fixed; bottom: 20px; left: 20px; right: 20px; background: var(--regal-red); color: white; padding: 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1000; display: flex; align-items: center; justify-content: space-between;">
+                    <span>Install Ethiopian History App for offline access?</span>
+                    <div>
+                        <button onclick="installApp()" style="background: white; color: var(--regal-red); border: none; padding: 8px 16px; border-radius: 4px; margin-right: 8px; cursor: pointer;">Install</button>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" style="background: transparent; color: white; border: 1px solid white; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Later</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(installBanner);
+        });
+        
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        }
+        
+        // Track app usage for analytics (if needed)
+        if ('storage' in navigator && 'estimate' in navigator.storage) {
+            navigator.storage.estimate().then(estimate => {
+                console.log('Storage estimate:', estimate);
+            });
+        }
+    </script>
+</body>
+</html>
